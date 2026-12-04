@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>OrderMatch · Order book replay</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap"><a href="/">OrderMatch</a><span>Order book replay</span></div></header>
+  <main class="wrap">
+    <section class="intro"><h1>Which order gets the fill?</h1><p>Replay a sequence of limits and cancels. See which orders trade and what stays in the book.</p></section>
+    <div class="controls">
+      <label>Example
+        <select id="scenario">
+          <option value="fifo">Same prices, FIFO</option>
+          <option value="sweep">Sweep multiple prices</option>
+          <option value="cancel">Cancel and reject</option>
+        </select>
+      </label>
+      <p id="description"></p>
+    </div>
+    <p id="status" role="status">Loading the replay…</p>
+    <section id="workspace" aria-label="Order book workspace" hidden>
+      <div class="timeline">
+        <div class="buttons">
+          <button id="reset" type="button">Reset</button>
+          <button id="before" type="button">Previous</button>
+          <button id="play" type="button">Play</button>
+          <button id="next" type="button" class="primary">Next event</button>
+        </div>
+        <label for="scrub" id="counter">Event 0</label>
+        <input id="scrub" type="range" min="0" max="1" step="1" value="0">
+      </div>
+      <div class="summary" aria-label="Replay summary">
+        <div><span>Spread</span><strong id="spread">—</strong></div>
+        <div><span>Open orders</span><strong id="open">0</strong></div>
+        <div><span>Units traded</span><strong id="traded">0</strong></div>
+      </div>
+      <div class="panels">
+        <section class="book" aria-labelledby="book-title">
+          <div class="panel-head"><h2 id="book-title">Order book</h2><p>Price in ticks · Size in units · Queue oldest first</p></div>
+          <div class="depth">
+            <section aria-labelledby="bid-title"><h3 id="bid-title">Bids</h3><div id="bids" class="levels"></div></section>
+            <section aria-labelledby="ask-title"><h3 id="ask-title">Asks</h3><div id="asks" class="levels"></div></section>
+          </div>
+        </section>
+        <section class="tape" aria-labelledby="tape-title">
+          <div class="panel-head"><h2 id="tape-title">Event tape</h2><p id="event-detail"></p></div>
+          <ol id="tape"></ol>
+        </section>
+      </div>
+    </section>
+    <details id="editor">
+      <summary>Replay your own event list</summary>
+      <p>Use a JSON array with up to 96 events. Edit the example to change the order of arrivals.</p>
+      <form id="custom">
+        <label for="commands">Event list</label>
+        <textarea id="commands" rows="10" required spellcheck="false"></textarea>
+        <button class="primary" type="submit">Load event list</button>
+      </form>
+    </details>
+    <p class="foot">Synthetic single-symbol book. The engine matches at the resting order’s price.</p>
+  </main>
+</body>
+</html>

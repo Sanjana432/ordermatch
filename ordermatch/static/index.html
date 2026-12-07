@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <title>OrderMatch · Order book replay</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to order book</a>
   <header class="mast"><div class="wrap"><a href="/">OrderMatch</a><span>Order book replay</span></div></header>
-  <main class="wrap">
-    <section class="intro"><h1>Which order gets the fill?</h1><p>Replay a sequence of limits and cancels. See which orders trade and what stays in the book.</p></section>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro"><h1>Order book replay</h1><p>Inspect how limit orders, fills, and cancellations change the book at each event.</p></section>
     <div class="controls">
       <label>Example
         <select id="scenario">
@@ -49,7 +50,7 @@
         </section>
         <section class="tape" aria-labelledby="tape-title">
           <div class="panel-head"><h2 id="tape-title">Event tape</h2><p id="event-detail"></p></div>
-          <ol id="tape"></ol>
+          <ol id="tape" tabindex="0" aria-label="Replay events by recency"></ol>
         </section>
       </div>
     </section>

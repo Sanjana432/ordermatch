@@ -45,3 +45,5 @@ Each side has a heap of prices and an insertion-ordered map of resting orders pe
 The tests verify duplicate and invalid order handling, FIFO, price priority, order conservation under mixed traffic, and deterministic replay. Full snapshots favor inspection. A higher-throughput service could publish book deltas from a sequenced event log and reconstruct state from periodic checkpoints.
 
 The simulator models one synthetic instrument with resting limit orders and cancels. It has no accounts, fees, live routing, or settlement. In-memory state is recreated from the supplied events.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
